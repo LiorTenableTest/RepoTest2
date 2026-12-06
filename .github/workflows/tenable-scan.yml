@@ -1,0 +1,23 @@
+# Lives in EACH of the 3 repos
+# Path: .github/workflows/tenable-scan.yml
+# Replace <ORG> with your GitHub org name.
+name: Tenable CS Scan
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write   # must be >= what the reusable workflow requests
+
+jobs:
+  tenable:
+    uses: LiorTenableTest/tenable-workflows/.github/workflows/tenable-iac-scan.yml@main
+    secrets: inherit
+    # with:
+    #   path: "."
+    #   fail-on-min-severity: "high"
+    #   upload-sarif: false
