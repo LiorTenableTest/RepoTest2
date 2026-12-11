@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   tenable:
-    uses: LiorTenableTest/tenable-workflows/.github/workflows/tenable-iac-scan.yml@main
+    uses: LiorTenableTest/Workflows_Repo/.github/workflows/tenable-iac-scan.yml@main
     secrets: inherit
     # with:
     #   path: "."
